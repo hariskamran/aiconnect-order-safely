@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiln House: a shop assistant that asks before it orders</title>
+    <meta name="description" content="A demo ceramics shop built on AI Connect. The assistant fills the cart, asks before it orders, and never orders twice." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 9h15v10a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z' fill='%23385a45'/%3E%3Cpath d='M22 12h2a4 4 0 0 1 0 8h-2' fill='none' stroke='%23385a45' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" data-site-key="%SITE_KEY%" defer></script>
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/">Kiln House</a>
+      <p>Demo shop. No payment is taken and nothing ships.</p>
+    </header>
+    <main>
+      <div class="intro">
+        <h1 id="title">Ceramics for every day</h1>
+        <p class="lead">Tell the assistant what you need. It finds the pieces and fills your cart, and it orders only after you approve.</p>
+      </div>
+      <ul id="products" class="products" aria-label="Products"></ul>
+      <aside class="side">
+        <section class="cart" aria-labelledby="cart-title">
+          <h2 id="cart-title">Your cart</h2>
+          <div id="cart" aria-live="polite"></div>
+          <div id="orders"></div>
+        </section>
+        <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Shop assistant" intro="What are you looking for?" credit
+          placeholder="Ask about a piece or a gift"
+          system="You help customers of Kiln House, a small ceramics shop. Search the shop before you recommend anything, and only name products the tools return. Keep answers short. Fill the cart when the customer agrees to a product. To order: call view_cart, tell the customer the items, delivery and total in one sentence, then call place_order with exactly those values. If place_order fails or its outcome is unknown, call list_orders before you say anything about the order, and never order again when it is already there. This is a demo shop: no payment is taken and nothing ships."
+          suggestions='["A gift for a tea lover under $40", "Two bowls for ramen, dishwasher safe", "Order what is in my cart"]'
+          tool-labels='{"search_products": "Searching the shop", "view_cart": "Reading your cart", "set_cart_item": "Updating your cart", "place_order": "Place the order", "list_orders": "Checking your orders"}'></aiconnect-chat>
+        <section class="fault" aria-labelledby="fault-title">
+          <div>
+            <h2 id="fault-title">Try to break it</h2>
+            <p>The shop will place the next order, but the confirmation will get lost on the way back.</p>
+          </div>
+          <button id="lose" type="button" aria-pressed="false">Lose the next confirmation</button>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

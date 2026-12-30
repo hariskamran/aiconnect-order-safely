@@ -1,0 +1,21 @@
+{
+  "name": "aiconnect-order-safely",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A small ceramics shop whose AI Connect assistant fills the cart and orders only what the customer approved, once.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/shop.test.mjs test/mcp.test.mjs",
+    "test:browser": "node --test test/browser.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
